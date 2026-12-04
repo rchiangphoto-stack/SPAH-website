@@ -1,7 +1,7 @@
 {
     "google": {
         "rating": 4.8,
-        "count": 138
+        "count": 139
     },
     "yelp": {
         "rating": 4.2,
@@ -9,7 +9,7 @@
     },
     "combined": {
         "rating": 4.5,
-        "count": 255
+        "count": 256
     },
-    "updated": "2026-11-21T15:51:59Z"
+    "updated": "2026-12-04T16:36:06Z"
 }
