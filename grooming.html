@@ -205,28 +205,23 @@
   .ptable tbody tr:hover{background:var(--sage-tint)}
   .ptable td.amt.full{color:var(--blue-deep);font-size:1.04rem}
   .ptable thead th:last-child{color:var(--blue-deep)}
-  /* High-end service tiles (Bath & Brush vs Full Groom) */
-  .tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:34px;align-items:stretch}
-  .tier{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(24px,3.2vw,36px);box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}
-  .tier-feature{background:linear-gradient(135deg,var(--sage),var(--blue));border:none;color:#fff;box-shadow:0 18px 44px rgba(74,109,146,.28);overflow:hidden}
-  .tier-feature::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
-  .tier-badge{position:absolute;top:18px;right:18px;z-index:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.42em .85em;border-radius:999px}
-  .tier-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
-  .tier-feature .tier-head{border-color:rgba(255,255,255,.28)}
-  .tier-head h3{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 .35rem}
-  .tier-feature .tier-head h3{color:#fff}
-  .tier-price{font-family:var(--display);font-weight:600;font-size:clamp(1.55rem,3.2vw,2.05rem);color:var(--ink);white-space:nowrap;line-height:1}
-  .tier-feature .tier-price{color:#fff}
-  .tier-price span{font-family:var(--body);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--soft);font-weight:700;margin-right:.35ch}
-  .tier-feature .tier-price span{color:rgba(255,255,255,.85)}
-  .tier-sub{color:var(--muted);font-size:.94rem;margin:0 0 1.1rem;position:relative;z-index:1}
-  .tier-feature .tier-sub{color:rgba(255,255,255,.92)}
-  .tier-list{list-style:none;padding:0;margin:0;display:grid;gap:.58rem;position:relative;z-index:1}
-  .tier-list li{display:flex;align-items:center;gap:.6ch;font-size:.95rem;color:var(--ink)}
-  .tier-feature .tier-list li{color:#fff}
-  .tier-list li svg{width:16px;height:16px;flex:none;color:var(--sage)}
-  .tier-feature .tier-list li svg{color:rgba(255,255,255,.95)}
-  @media(max-width:720px){.tier-grid{grid-template-columns:1fr}}
+  /* Editorial "printed menu" pricing */
+  .menu-card{max-width:760px;margin:0 auto 34px;background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);box-shadow:var(--shadow);padding:clamp(28px,3.6vw,46px) clamp(24px,3.6vw,48px);position:relative;overflow:hidden}
+  .menu-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--sage),var(--terra))}
+  .m-kicker{display:block;font-family:var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.64rem;color:var(--terra);margin-bottom:.5rem}
+  .m-row{display:flex;align-items:baseline;gap:.7rem}
+  .m-name{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3vw,1.85rem);color:var(--ink);line-height:1.1;white-space:nowrap;margin:0}
+  .m-leader{flex:1 1 auto;min-width:20px;align-self:flex-end;transform:translateY(-.3em);border-bottom:2px dotted color-mix(in srgb,var(--ink) 28%,transparent)}
+  .m-price{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,1.85rem);color:var(--ink);white-space:nowrap}
+  .m-price .pre{font-family:var(--body);font-weight:700;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin-right:.6ch;vertical-align:middle}
+  .m-desc{font-family:var(--display);font-style:italic;font-weight:500;color:var(--muted);font-size:clamp(1rem,1.6vw,1.08rem);line-height:1.5;margin:.55rem 0 .6rem}
+  .m-incl{font-size:.82rem;letter-spacing:.03em;color:var(--soft);font-weight:600;line-height:1.75;margin:0}
+  .menu-rule{height:1px;background:var(--line);margin:clamp(22px,3vw,32px) 0}
+  @media(max-width:480px){
+    .m-name,.m-price{font-size:1.3rem}
+    .m-leader{min-width:14px}
+    .m-incl{font-size:.8rem}
+  }
   /* Interactive size picker */
   .size-picker{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);box-shadow:var(--shadow);padding:clamp(18px,2vw,24px) clamp(20px,2.6vw,30px);max-width:720px;margin:0 auto}
   .sp-group + .sp-group{margin-top:13px}
@@ -399,35 +394,26 @@
       <span class="eyebrow">Pricing</span>
       <h2>A transparent <em>menu.</em></h2>
     </div>
-    <div class="tier-grid">
-      <div class="tier">
-        <div class="tier-head">
-          <h3>Bath &amp; Brush</h3>
-          <div class="tier-price"><span>from</span>$50</div>
+    <div class="menu-card">
+      <div class="menu-item">
+        <div class="m-row">
+          <h3 class="m-name">Bath &amp; Brush</h3>
+          <span class="m-leader" aria-hidden="true"></span>
+          <span class="m-price"><span class="pre">from</span>$50</span>
         </div>
-        <p class="tier-sub">A clean, comfortable refresh between grooms.</p>
-        <ul class="tier-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Warm bath</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Blow-dry</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Brush &amp; comb-out</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ear wiping</li>
-        </ul>
+        <p class="m-desc">A clean, comfortable refresh between grooms.</p>
+        <p class="m-incl">Warm bath · Blow-dry · Brush &amp; comb-out · Ear wiping</p>
       </div>
-      <div class="tier tier-feature">
-        <span class="tier-badge">Most complete</span>
-        <div class="tier-head">
-          <h3>Full Groom</h3>
-          <div class="tier-price"><span>from</span>$90</div>
+      <div class="menu-rule" aria-hidden="true"></div>
+      <div class="menu-item">
+        <span class="m-kicker">Most complete</span>
+        <div class="m-row">
+          <h3 class="m-name">Full Groom</h3>
+          <span class="m-leader" aria-hidden="true"></span>
+          <span class="m-price"><span class="pre">from</span>$90</span>
         </div>
-        <p class="tier-sub">Everything in a Bath &amp; Brush, plus a full haircut.</p>
-        <ul class="tier-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Warm bath</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Blow-dry</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Brush &amp; comb-out</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Breed-appropriate haircut</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Nail trim</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ear wiping</li>
-        </ul>
+        <p class="m-desc">Everything in a Bath &amp; Brush, plus a full haircut.</p>
+        <p class="m-incl">Warm bath · Blow-dry · Brush &amp; comb-out · Breed-appropriate haircut · Nail trim · Ear wiping</p>
       </div>
     </div>
 
