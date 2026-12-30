@@ -501,7 +501,9 @@
     .ed-hero-inner{padding:44px 48px;max-width:640px;display:flex;flex-direction:column;gap:18px;
       animation:edUp .8s cubic-bezier(.22,1,.36,1) .15s both}
     .ed-rule{width:48px;height:3px;background:#7A9E8E;border-radius:3px}
-    .ed-eyebrow{font-family:'Quicksand',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.92}
+    .ed-eyebrow{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:.55em 1.05em;border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;line-height:1.2;opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+    .ed-eyebrow .n1{color:#AED7C7}
+    .ed-eyebrow .n3{color:#BBD6F2}
     .ed-h1{font-family:'Playfair Display',serif;font-weight:700;line-height:1.06;letter-spacing:-.01em;font-size:clamp(32px,4.4vw,50px);margin:0}
     .ed-exo{position:relative;display:inline-block;font-style:italic;font-weight:700;color:#AED7C7;
       text-shadow:0 2px 12px rgba(0,0,0,.5);padding-bottom:.06em;white-space:nowrap}
@@ -522,6 +524,7 @@
     @media (max-width:768px){
       .ed-hero{min-height:clamp(360px,62svh,470px)}
       .ed-hero-inner{padding:20px 22px 24px;gap:11px}
+      .ed-eyebrow{font-size:10.5px;letter-spacing:.05em;padding:.5em .9em}
       .ed-h1{font-size:clamp(26px,7.2vw,36px)}
       .ed-sub{font-size:15px}
       .ed-ctas{gap:10px}
@@ -546,7 +549,7 @@
     </picture>
     <div class="ed-hero-inner">
       <span class="ed-rule"></span>
-      <span class="ed-eyebrow">South Pasadena Animal Hospital &middot; Alhambra</span>
+      <span class="ed-eyebrow"><span class="n1">South Pasadena</span> Animal Hospital &middot; <span class="n3">Alhambra</span></span>
       <h1 class="ed-h1">Compassionate Care for Every <span class="ed-exo">Pet.</span></h1>
       <p class="ed-sub">From Golden Retrievers to Bearded Dragons, we treat every patient like family.</p>
       <div class="ed-ctas">
